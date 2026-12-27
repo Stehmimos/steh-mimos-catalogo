@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steh Mimos | Volta às Aulas 2027</title>
+<meta name="description" content="Catálogo interativo Steh Mimos — Volta às Aulas 2027.">
+<style>
+:root{--pink:#ff5d9e;--yellow:#ffd84d;--blue:#55c8ed;--purple:#8b72e8;--ink:#27304b;--paper:#fffdf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#ffdf66,#ff8db7 55%,#83dcf5);padding:28px 18px 36px;text-align:center;border-radius:0 0 30px 30px}
+.brand{font-weight:900;font-size:clamp(28px,7vw,48px);letter-spacing:-1.5px}.brand span{color:#fff;text-shadow:2px 3px 0 #9b65c9}
+header p{font-weight:700;margin:8px 0 18px}.pill{display:inline-block;background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}nav a{background:#ffffffc9;color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:99px;font-weight:750;font-size:13px}
+main{max-width:1080px;margin:auto;padding:22px 16px}.intro{text-align:center;margin:12px auto 22px}.intro h1{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.intro p{margin:0;color:#626b80}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:20px 0}.tools input,.tools select{border:2px solid #e6e4ef;border-radius:12px;padding:12px;background:white;font:inherit;min-width:180px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:white;border:2px solid #eeeaf7;border-radius:20px;overflow:hidden;box-shadow:0 5px 15px #30265b0c;display:flex;flex-direction:column}
+.pic{height:145px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#fff0a9,#ffd7e7)}.card:nth-child(3n+2) .pic{background:linear-gradient(135deg,#d6f6ff,#e9dcff)}.card:nth-child(3n) .pic{background:linear-gradient(135deg,#dff8d9,#fff0bd)}
+.details{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.details h3{margin:0;font-size:18px}.details p{margin:0;color:#687086;font-size:13px;min-height:36px}.price{font-weight:900;color:#7b55cf}.btn{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:850;cursor:pointer;background:var(--yellow);color:#343047}.btn.primary{background:var(--pink);color:white}.btn.blue{background:var(--blue)}.btn:active{transform:scale(.98)}
+section.panel{background:white;border:2px solid #eeeaf7;border-radius:22px;padding:18px;margin:24px 0}.panel h2{margin:0 0 8px}.muted{color:#687086;font-size:13px}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #ddd}.cartline button{border:0;background:#ffe1eb;border-radius:8px;padding:5px 9px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-size:13px;font-weight:800}label.full{grid-column:1/-1}input,textarea,select{width:100%;border:2px solid #e6e4ef;border-radius:11px;padding:11px;font:inherit;background:white}textarea{min-height:78px;resize:vertical}.filehint{font-weight:500;color:#687086}.preview{max-width:130px;max-height:130px;border-radius:12px;display:none}
+footer{text-align:center;padding:25px;color:#6c7182;font-size:13px}
+@media(max-width:560px){form{grid-template-columns:1fr}label.full{grid-column:auto}.tools{display:grid;grid-template-columns:1fr}.tools input,.tools select{width:100%}}
+</style></head>
+<body>
+<header>
+ <div class="brand">Steh <span>Mimos</span> ✏️</div>
+ <p>Personalizando momentos e ideias!</p>
+ <span class="pill">🎒 VOLTA ÀS AULAS 2027</span>
+ <nav><a href="#catalogo">Produtos</a><a href="#pedido">Meu pedido</a><a href="#dados">Dados da criança</a><a href="#contato">Atendimento</a></nav>
+</header>
+<main>
+ <div class="intro"><h1>Um ano letivo cheio de cor! 🌈</h1><p>Escolha seus personalizados, monte seu pedido e fale com a gente.</p></div>
+ <section id="catalogo">
+  <div class="tools"><input id="search" placeholder="🔎 Buscar produto..." aria-label="Buscar produto"><select id="category"><option value="">Todas as categorias</option><option>Escolares</option><option>Bolsas e estojos</option><option>Acessórios</option></select></div>
+  <div class="grid" id="products"></div>
+ </section>
+ <section class="panel" id="pedido"><h2>🛒 Meu pedido</h2><div id="cart"><p class="muted">Seu pedido ainda está vazio. Escolha um produto acima!</p></div><p><b>Total estimado: <span id="total">R$ 0,00</span></b></p><p class="muted">Produtos sob encomenda. Valores e disponibilidade serão confirmados no atendimento.</p></section>
+ <section class="panel" id="dados"><h2>🧒 Personalização da criança</h2><p class="muted">Preencha os dados para personalizarmos os itens. Informe somente o necessário para o pedido.</p>
+ <form id="childForm">
+  <label>Nome da criança<input name="child" placeholder="Nome completo"></label>
+  <label>Nome para colocar nos produtos<input name="displayName" placeholder="Como deve aparecer"></label>
+  <label>Escola<input name="school" placeholder="Nome da escola"></label>
+  <label>Turma<input name="classroom" placeholder="Ex.: 2º ano B"></label>
+  <label class="full">Observações<textarea name="notes" placeholder="Temas, cores, detalhes e instruções..."></textarea></label>
+  <label class="full">Foto da criança (se necessário)<input id="photo" type="file" accept="image/*"><span class="filehint">A foto fica apenas nesta prévia. Para enviá-la, anexe o arquivo na conversa do WhatsApp.</span><img id="preview" class="preview" alt="Prévia da foto selecionada"></label>
+ </form></section>
+ <section class="panel" id="contato"><h2>💬 Vamos finalizar?</h2><p class="muted">Ao tocar no botão, o WhatsApp abrirá com o resumo do pedido para conferência.</p><button class="btn primary" style="width:100%" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button></section>
+</main>
+<footer>Steh Mimos • Feito com carinho 💖<br>Produção sob encomenda | Retirada por conta do cliente</footer>
+<script>
+const WHATSAPP = "5511979907271";
+const products = [
+ {id:1,name:"Caderno personalizado",cat:"Escolares",emoji:"📓",desc:"Capa personalizada com nome e tema escolhido.",price:null},
+ {id:2,name:"Kit de etiquetas",cat:"Escolares",emoji:"🏷️",desc:"Etiquetas para identificar os materiais.",price:null},
+ {id:3,name:"Mochila / bolsa",cat:"Bolsas e estojos",emoji:"🎒",desc:"Consulte modelos e opções de personalização.",price:null},
+ {id:4,name:"Estojo / necessaire",cat:"Bolsas e estojos",emoji:"🖍️",desc:"Uma opção prática e cheia de personalidade.",price:null},
+ {id:5,name:"Caneca personalizada",cat:"Acessórios",emoji:"🥤",desc:"Personalizada com nome ou arte escolhida.",price:null},
+ {id:6,name:"Saquinhos organizadores",cat:"Acessórios",emoji:"🧸",desc:"Para deixar tudo organizado na rotina escolar.",price:null}
+];
+let cart=[];
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function renderProducts(){
+ const q=document.querySelector("#search").value.toLowerCase(),cat=document.querySelector("#category").value;
+ document.querySelector("#products").innerHTML=products.filter(p=>(!cat||p.cat===cat)&&(`${p.name} ${p.desc}`.toLowerCase().includes(q))).map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="details"><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Consulte o valor</div><button class="btn blue" onclick="add(${p.id})">Adicionar ao pedido +</button></div></article>`).join("");
+}
+function add(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function renderCart(){
+ const el=document.querySelector("#cart");
+ el.innerHTML=cart.length?cart.map(p=>`<div class="cartline"><span><b>${p.name}</b><br><small>Quantidade: ${p.qty}</small></span><button onclick="removeItem(${p.id})">Remover</button></div>`).join(""):"<p class='muted'>Seu pedido ainda está vazio. Escolha um produto acima!</p>";
+ document.querySelector("#total").textContent="A confirmar";
+}
+document.querySelector("#search").addEventListener("input",renderProducts);
+document.querySelector("#category").addEventListener("change",renderProducts);
+document.querySelector("#photo").addEventListener("change",e=>{const f=e.target.files[0],img=document.querySelector("#preview");if(f){img.src=URL.createObjectURL(f);img.style.display="block"}else img.style.display="none"});
+function sendOrder(){
+ if(!cart.length){alert("Adicione pelo menos um produto ao pedido.");return}
+ const f=new FormData(document.querySelector("#childForm"));
+ const lines=cart.map(p=>`• ${p.name} — quantidade: ${p.qty}`).join("\n");
+ const msg=`Olá, Steh Mimos! 💖 Quero fazer um pedido de Volta às Aulas 2027.\n\n*Produtos:*\n${lines}\n\n*Dados para personalização:*\nCriança: ${f.get("child")||"Não informado"}\nNome nos produtos: ${f.get("displayName")||"Não informado"}\nEscola: ${f.get("school")||"Não informado"}\nTurma: ${f.get("classroom")||"Não informado"}\nObservações: ${f.get("notes")||"Nenhuma"}\n\n${document.querySelector("#photo").files.length?"Tenho uma foto para anexar separadamente no WhatsApp.":""}\nPor favor, confirme valores, disponibilidade e prazo.`;
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+renderProducts();renderCart();
+</script>
+</body></html>

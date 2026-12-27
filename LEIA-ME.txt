@@ -1,0 +1,31 @@
+STEH MIMOS — CATÁLOGO VOLTA ÀS AULAS 2027
+
+PRÉVIA
+Abra o arquivo index.html no navegador para testar o catálogo.
+
+O QUE JÁ FUNCIONA
+- Catálogo responsivo para celular
+- Busca e filtro por categoria
+- Carrinho com quantidades e remoção
+- Formulário com dados da criança
+- Prévia local de foto
+- Mensagem de pedido preparada para o WhatsApp da Steh Mimos
+
+ANTES DE PUBLICAR
+1. Substitua os produtos de demonstração, descrições, fotos e preços pelos produtos reais.
+2. Para cada produto, podemos adicionar imagem real e preço correto.
+3. O formulário não armazena dados no servidor. A foto selecionada não é enviada automaticamente; o site orienta anexá-la no WhatsApp.
+4. Confirme o número do WhatsApp no início do JavaScript: 5511979907271.
+
+PUBLICAR PELO GITHUB PAGES
+1. Crie sua conta em https://github.com/
+2. Crie um repositório público chamado steh-mimos-catalogo.
+3. Envie o arquivo index.html para a página principal do repositório (Add file > Upload files).
+4. Abra Settings > Pages.
+5. Em Build and deployment, escolha Deploy from a branch; Branch: main; Folder: /(root); Save.
+6. Aguarde a publicação. O GitHub mostrará o endereço do site em Settings > Pages.
+
+O endereço gratuito será parecido com:
+https://SEU-USUARIO.github.io/steh-mimos-catalogo/
+
+Um domínio próprio .com é opcional e comprado separadamente.
